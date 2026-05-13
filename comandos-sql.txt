@@ -1,0 +1,29 @@
+CREATE TABLE autor (
+	id uuid not null primary key,
+	nome varchar(100) not null,
+	data_nascimento date not null,
+	nacionalidade varchar(50) not null,
+	data_cadastro timestamp,
+	data_atualizacao timestamp,
+	id_usuario uuid
+);
+
+CREATE TABLE livro(
+	id uuid not null primary key,
+	isbn varchar(20) not null,
+	titulo varchar(150) not null,
+	data_publicacao date not null,
+	genero varchar(30) not null,
+	preco numeric(18,2),
+	id_autor uuid not null references autor(id), // cria o id que referencia o id da tabela autor
+	data_cadastro timestamp,
+    data_atualizacao timestamp,
+    id_usuario uuid,
+	CONSTRAINT chk_genero check (genero in ('FICCAO CIENTIFICA', 'FANTASIA', 'TERROR', 'ROMANCE', 'AVENTURA', 'BIOGRAFIA'))
+);
+
+SELECT * FROM autor;
+
+SELECT l.titulo as titulo_livro, a.id as id_autor, a.nome as nome_autor
+FROM livro as l JOIN autor as a on a.id=l.id_autor;
+
